@@ -78,7 +78,7 @@ body {
   min-height: 0;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
 #profile-view {
@@ -130,6 +130,7 @@ body {
 
 .project {
   width: 100%;
+  height: 100%;
   min-width: 0;
 }
 
@@ -139,23 +140,41 @@ body {
 
 .carousel {
   width: 100%;
+  height: 100%;
   position: sticky;
   top: 0;
 }
 
 .carousel-viewport {
   width: 100%;
+  height: 100%;
   max-height: 100%;
   padding-left: 50px;
-  overflow-x: auto;
+  overflow-x: scroll;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-color: darkolivegreen cornsilk;
+  scrollbar-width: auto;
+  scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 1%, #000 96%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 1%, #000 96%, transparent);
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  height: 12px;
+}
+
+.carousel-viewport::-webkit-scrollbar-track {
+  background-color: cornsilk;
+}
+
+.carousel-viewport::-webkit-scrollbar-thumb {
+  background-color: darkolivegreen;
+  border: 2px solid cornsilk;
+  border-radius: 999px;
 }
 
 .carousel-viewport:focus-visible {
@@ -172,6 +191,9 @@ body {
 
 .carousel-slide {
   flex: 0 0 clamp(160px, 22vw, 260px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   margin: 0;
   text-align: center;
   scroll-snap-align: start;
@@ -181,17 +203,26 @@ body {
   flex-basis: clamp(240px, 33vw, 390px);
 }
 
+.project[data-category="logos"] .carousel-slide {
+  flex-basis: clamp(320px, 38vw, 460px);
+}
+
+.project[data-category="logos"] .carousel-slide img {
+  height: min(70dvh, 520px);
+  max-height: calc(100dvh - 400px);
+}
+
 .carousel-slide img {
   display: block;
   width: 100%;
-  height: min(56dvh, 420px);
-  max-height: calc(100dvh - 300px);
+  height: min(56dvh, 400px);
+  max-height: calc(100dvh - 400px);
   object-fit: contain;
 }
 
 .project[data-category="album-covers"] .carousel-slide img {
-  height: min(84dvh, 630px);
-  max-height: calc(100dvh - 300px);
+  height: min(84dvh, 610px);
+  max-height: calc(100dvh - 400px);
 }
 
 .project[data-category="other"] .carousel-slide {
@@ -199,12 +230,12 @@ body {
 }
 
 .project[data-category="other"] .carousel-slide img {
-  height: min(112dvh, 840px);
-  max-height: calc(100dvh - 300px);
+  height: min(112dvh, 820px);
+  max-height: calc(100dvh - 400px);
 }
 
 .carousel-slide figcaption {
-  padding: 0.45rem;
+  padding: 0 0.75rem 0.75rem;
   font-weight: bold;
   overflow-wrap: anywhere;
 }
@@ -260,13 +291,17 @@ footer {
     flex-basis: clamp(225px, 67.5vw, 330px);
   }
 
+  .project[data-category="logos"] .carousel-slide {
+    flex-basis: clamp(260px, 78vw, 360px);
+  }
+
   .project[data-category="other"] .carousel-slide {
     flex-basis: clamp(300px, 90vw, 440px);
   }
 
   .carousel-slide img {
-    height: min(44dvh, 320px);
-    max-height: calc(100dvh - 300px);
+    height: min(44dvh, 300px);
+    max-height: calc(100dvh - 400px);
   }
 
   #profile-view {
@@ -292,13 +327,18 @@ footer {
   }
 
   .project[data-category="album-covers"] .carousel-slide img {
-    height: min(66dvh, 480px);
-    max-height: calc(100dvh - 300px);
+    height: min(66dvh, 460px);
+    max-height: calc(100dvh - 400px);
+  }
+
+  .project[data-category="logos"] .carousel-slide img {
+    height: min(56dvh, 420px);
+    max-height: calc(100dvh - 400px);
   }
 
   .project[data-category="other"] .carousel-slide img {
-    height: min(88dvh, 640px);
-    max-height: calc(100dvh - 300px);
+    height: min(88dvh, 620px);
+    max-height: calc(100dvh - 400px);
   }
 
   footer {
